@@ -1,26 +1,26 @@
 class Gifhero < Formula
   desc "High-compression GIF encoder — smaller files than gifski with better VMAF"
   homepage "https://github.com/Gabe-LS/gifhero"
-  version "1.0.0"
+  version "1.0.1"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
       url "https://github.com/Gabe-LS/gifhero/releases/download/v#{version}/gifhero-aarch64-apple-darwin.tar.gz"
-      sha256 "924a9bee2f451b5191b68bfc60183208c2fff1bc55a1cef8ff16a4f14fffdd29"
+      sha256 "1366752f430401383564b19a3370991fbb6a69ca3ca698969b91c7f2a9c1cb3a"
     else
       url "https://github.com/Gabe-LS/gifhero/releases/download/v#{version}/gifhero-x86_64-apple-darwin.tar.gz"
-      sha256 "cb2e9afd5c9aa546fddb1b1eba776af63138c743b899808c23cad23c7b2c8999"
+      sha256 "bdb2d49b8e9a26fcde6c3cacbafb0f2385dcf3e4b5528368bd4e01fc267aa6c1"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
       url "https://github.com/Gabe-LS/gifhero/releases/download/v#{version}/gifhero-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "2f2c454229292528efbbf3a560df8743af78fc163808499e803bb84214855854"
+      sha256 "f49d36a98e46d30508a5213954d2bcb9eb395e6e24cc78be0e80b69a0e742a20"
     else
       url "https://github.com/Gabe-LS/gifhero/releases/download/v#{version}/gifhero-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "dc2237ab095bca2f5e869700c503a08bb07839775dfcea9e7d9d0132541f98ca"
+      sha256 "dbfd33e3f3c557931d4bdf98f8514d9aeb1e787767b087574cf1b21c0e3bbbf5"
     end
   end
 
