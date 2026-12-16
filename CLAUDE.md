@@ -320,6 +320,29 @@ RUSTFLAGS="-C target-feature=+bulk-memory,+nontrapping-fptoint" \
 ### Parallel encoding
 Worker-thread parallelism via `test/bench/parallel.ts`. Each worker gets its own V8 isolate and WASM instance. Achieves 6× speedup on 16 cores.
 
+## Releasing
+
+`gifhero --version` comes from `packages/gifhero-core/Cargo.toml` (clap reads
+`CARGO_PKG_VERSION`), not from `package.json`. Keep the two in step: v1.0.0
+shipped binaries that reported 0.1.0 because only `package.json` was bumped.
+
+1. Bump the version in all four files:
+   - `package.json` and `package-lock.json`: `npm version X.Y.Z --no-git-tag-version`
+   - `packages/gifhero-core/Cargo.toml`, then `cargo build --release --features cli`
+     in `packages/gifhero-core` to update `Cargo.lock` and check
+     `./target/release/gifhero --version`
+2. Commit, push, then tag and push the tag: `git tag -a vX.Y.Z -m vX.Y.Z && git push origin vX.Y.Z`.
+3. The tag triggers `.github/workflows/release.yml`, which builds the four
+   binaries (macOS arm64/x86_64, Linux arm64/x86_64) and publishes the GitHub
+   release. If a job is cancelled waiting for a runner, rerun it with
+   `gh run rerun <run-id> --failed`; the release job runs once all four pass.
+4. Get the checksums: `gh release view vX.Y.Z --json assets --jq ".assets[]|.name+\" \"+.digest"` (drop the `sha256:` prefix in the formula).
+5. Update `version` and the four `sha256` values in `homebrew/gifhero.rb`, copy
+   the same file to `Formula/gifhero.rb` in
+   [Gabe-LS/homebrew-tap](https://github.com/Gabe-LS/homebrew-tap), and push
+   both.
+6. `brew update && brew upgrade gabe-ls/tap/gifhero`, then `gifhero --version`.
+
 ## Results vs gifski (25 fixtures × 4 resolutions)
 
 | Resolution | Size wins | VMAF wins | Avg size Δ | Avg VMAF Δ |
